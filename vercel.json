@@ -11,5 +11,15 @@
       "destination": "/vaikelaen",
       "statusCode": 301
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/go/:slug",
+      "destination": "/api/go?slug=:slug"
+    },
+    {
+      "source": "/go/:slug/",
+      "destination": "/api/go?slug=:slug"
+    }
   ]
 }
