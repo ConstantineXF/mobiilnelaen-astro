@@ -1,28 +1,11 @@
 ---
-// Богатый SEO-контент главной под ВЧ «mobiilne laen» (глубина + внутренняя перелинковка).
-import ProsCons from './ProsCons.astro';
-
-const loanTypes = [
-  { slug: 'kiirlaen', label: 'Kiirlaen', desc: 'Kiire tagatiseta laen ootamatuteks kuludeks — vastus minutitega.' },
-  { slug: 'vaikelaen', label: 'Väikelaen', desc: 'Suurem tarbimislaen pikema tähtaja ja madalama KKM-iga.' },
-  { slug: 'krediidikonto', label: 'Krediidikonto', desc: 'Uuenev krediidilimiit — intress ainult kasutatud summalt.' },
-  { slug: 'krediidiliin', label: 'Krediidiliin', desc: 'Paindlik püsiv limiit, mis on alati käepärast.' },
-  { slug: 'sms-laen', label: 'SMS-laen', desc: 'Väike kiirlaen, mille taotled internetis mõne minutiga.' },
-  { slug: 'autolaen', label: 'Autolaen', desc: 'Laen auto ostuks — tagatiseta või auto tagatisel.' },
-  { slug: 'krediitkaart', label: 'Krediitkaart', desc: 'Püsiv limiit ja intressivaba periood igapäevasteks ostudeks.' },
-];
-
-const pros = [
-  'Kogu protsess käib mobiilis — taotlemine, allkirjastamine ja raha kättesaamine',
-  'Tuvastamine turvaliselt Smart-ID või Mobiil-ID-ga, paberivabalt',
-  'Pakkumiste võrdlus ühel lehel — intress, KKM, summa ja tähtaeg',
-  'Vastus taotlusele sageli minutitega, raha samal tööpäeval',
-  'Tagatist ega käendajat ei nõuta',
-];
-const cons = [
-  'Tagatiseta laenu intress ja KKM on kõrgem kui pangalaenul',
-  'Nõutav püsiv sissetulek ja korrektne maksekäitumine',
-  'Vastutustundetu laenamine võib viia võlgade kuhjumiseni',
+// Текст главной под «mobiilne laen» — черновик 02.12.2026 (владелец: «переписать качественно, сохранив пользу и оптимизацию,
+// с акцентом на мобильность»). Было 14 общих разделов (~2900 слов текста страницы, обороты ИИ, непроверенные цифры рынка);
+// стало: только то, что связано с оформлением займа в телефоне, плюс две полезные таблицы. Прежняя версия — в git (main).
+const tuvastus = [
+  { name: 'Smart-ID', how: 'Rakendus telefonis (iPhone ja Android). Sisened PIN1-ga, lepingu allkirjastad PIN2-ga.', note: 'Kõige levinum viis laenutaotluseks telefonist.' },
+  { name: 'Mobiil-ID', how: 'Töötab SIM-kaardi kaudu, rakendust pole vaja. Mobiil-ID SIM-kaardi saab oma mobiilioperaatorilt.', note: 'Sobib ka siis, kui telefonis rakendusi ei kasuta.' },
+  { name: 'ID-kaart', how: 'Vajab enamasti arvutit ja kaardilugejat.', note: 'Telefonis harva kasutatav; mugav, kui taotled arvutist.' },
 ];
 ---
 
@@ -31,117 +14,102 @@ const cons = [
   <section id="mis-on" class="scroll-mt-24">
     <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Mis on mobiilne laen?</h2>
     <div class="prose prose-slate max-w-none">
-      <p><strong>Mobiilne laen</strong> on tagatiseta laen, mille saab taotleda täielikult internetis — otse nutitelefonist või tahvelarvutist, ilma pangakontorisse minemata ja ilma paberita. Kogu teekond, alates pakkumiste võrdlemisest kuni lepingu allkirjastamiseni, käib mugavalt sinu seadmes ning isik tuvastatakse turvaliselt Smart-ID või Mobiil-ID abil.</p>
-      <p><strong>MobiilneLaen.ee</strong> koondab Eesti mobiilse laenu pakkumised ühele lehele, et saaksid neid ausalt võrrelda ja valida endale soodsaima. Me ei ole laenuandja — oleme sõltumatu võrdlusportaal, mis aitab sul leida sobiva <a href="/kiirlaen">kiirlaenu</a>, <a href="/vaikelaen">väikelaenu</a>, <a href="/krediidikonto">krediidikonto</a> või <a href="/krediitkaart">krediitkaardi</a> parimatel tingimustel.</p>
+      <p><strong>Mobiilne laen</strong> on tarbimislaen, mille taotled, allkirjastad ja kasutad telefonist. Pangakontorisse minema ei pea: isik tuvastatakse Smart-ID või Mobiil-ID-ga, leping allkirjastatakse samas ja raha kantakse sinu pangakontole.</p>
+      <p>Sellel lehel on Eesti krediidiandjate pakkumised koos intressi, KKM-i ja tüüpnäitega. MobiilneLaen.ee ise laenu ei anna ega võta taotlusi vastu — taotlus esitatakse otse valitud krediidiandjale.</p>
     </div>
   </section>
 
-  <section id="tuubid" class="scroll-mt-24">
-    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-2">Mobiilse laenu tüübid</h2>
-    <p class="text-slate-500 mb-6">Vali laenutüüp ja võrdle pakkujaid — kõik saab taotleda otse mobiilist.</p>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {
-        loanTypes.map((t) => (
-          <a href={`/${t.slug}`} class="group bg-white border border-slate-200 rounded-xl p-5 hover:border-cyan-300 hover:shadow-md transition-all">
-            <h3 class="font-bold text-slate-800 group-hover:text-cyan-600 transition-colors flex items-center justify-between">
-              {t.label}
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-300 group-hover:text-cyan-500 transition-colors"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </h3>
-            <p class="text-sm text-slate-500 mt-1.5">{t.desc}</p>
-          </a>
-        ))
-      }
+  <section id="taotlemine" class="scroll-mt-24">
+    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Kuidas laenu telefonist taotleda</h2>
+    <div class="prose prose-slate max-w-none">
+      <h3>1. Enne taotlust</h3>
+      <p>Pane kirja täpne summa ja see, mitu kuud suudad maksta. Kuumakse arvuta välja <a href="#kalkulaator">kalkulaatoriga</a> enne, kui avad krediidiandja vormi. Hoia käepärast oma netosissetulek ja olemasolevate laenude kuumaksed — neid küsitakse igas vormis.</p>
+      <h3>2. Taotlus</h3>
+      <p>Vormis küsitakse isikukoodi, sissetulekut, kohustusi ja pangakontot. Krediidiandja võrdleb neid andmeid sinu kontoväljavõtte ja registritega, seega peavad numbrid klappima. Mitmed krediidiandjad küsivad telefonis ka luba vaadata kontoväljavõtet otse pangast — see võtab paar puudutust ja asendab PDF-faili saatmise.</p>
+      <h3>3. Tuvastamine ja leping</h3>
+      <p>Isik tuvastatakse Smart-ID või Mobiil-ID-ga. Enne allkirja saad lepingueelse teabe lehe, kus on KKM, kuumakse ja tagasimakstav kogusumma. Ava see telefonis lõpuni: just need kolm numbrit lähevad lepingusse.</p>
+      <h3>Kes laenu saab</h3>
+      <ul>
+        <li>vanus vähemalt 18, mõnel krediidiandjal 20 või 21;</li>
+        <li>Eesti isikukood ja Eesti pangakonto;</li>
+        <li>regulaarne sissetulek, mis katab ka uue kuumakse;</li>
+        <li>kehtivat maksehäiret ei ole.</li>
+      </ul>
+      <p>Kui taotlus jääb rahuldamata, on põhjus tavaliselt maksehäire, liiga suur olemasolev laenukoormus või andmed, mis ei klapi kontoväljavõttega. Mitu taotlust järjest eri krediidiandjatele teeb järgmise otsuse pigem raskemaks; parem on vähendada summat või oodata, kuni olukord paraneb.</p>
+    </div>
+  </section>
+
+  <section id="tuvastamine" class="scroll-mt-24">
+    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Smart-ID, Mobiil-ID või ID-kaart</h2>
+    <p class="text-slate-500 mb-4">Millega laenutaotluse telefonis kinnitada:</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+      {tuvastus.map((t) => (
+        <div class="bg-white border border-slate-200 rounded-xl p-5">
+          <h3 class="font-bold text-slate-800">{t.name}</h3>
+          <p class="text-sm text-slate-700 mt-2">{t.how}</p>
+          <p class="text-sm text-slate-500 mt-2">{t.note}</p>
+        </div>
+      ))}
+    </div>
+    <div class="prose prose-slate max-w-none">
+      <p>Smart-ID näitab sisselogimisel neljakohalist kontrollkoodi nii rakenduses kui ka krediidiandja lehel. Sisesta PIN ainult siis, kui need kaks koodi on samad ja toimingu alustasid ise.</p>
+    </div>
+  </section>
+
+  <section id="turvalisus" class="scroll-mt-24">
+    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Turvalisus telefonis</h2>
+    <div class="prose prose-slate max-w-none">
+      <p>Laenuga seotud pettused jõuavad inimesteni enamasti telefoni kaudu: SMS või sõnum „eelkinnitatud laenuga“, link võltsitud lehele, kõne, kus palutakse PIN-koode. Kolm reeglit katavad suurema osa riskist:</p>
+      <ul>
+        <li>ära ava laenupakkumisi sõnumi lingist — mine krediidiandja lehele ise;</li>
+        <li>PIN1 ega PIN2 ei küsi keegi telefoni, e-kirja ega sõnumiga, ka krediidiandja mitte;</li>
+        <li>kontrolli enne taotlust, et krediidiandja on Finantsinspektsiooni registris (fi.ee) — see võtab telefonis minuti.</li>
+      </ul>
+      <p>Pärast lepingu sõlmimist on sul <strong>14 päeva</strong> aega lepingust põhjust nimetamata taganeda. Laenu võib igal ajal osaliselt või täielikult ennetähtaegselt tagastada; krediidiandja võib selle eest küsida piiratud hüvitist, mille tingimused on lepingus. KKM-ile on seadusega seatud ülempiir.</p>
     </div>
   </section>
 
   <section id="vordlustabel" class="scroll-mt-24">
-    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Laenuliigid kõrvuti: summa, periood, intress</h2>
-    <div class="prose prose-slate max-w-none">
-      <p>Sama raha saab laenata mitmel viisil ja vahe ei ole ainult intressis. Erineb see, kas limiit uueneb, mille pealt intressi arvestatakse ja kui pikaks ajaks kohustus tekib. Alljärgnev tabel paneb Eesti levinumad laenuliigid kõrvuti, et valik oleks tehtud võrdlusest, mitte esimesest reklaamist.</p>
-    </div>
-    <div class="overflow-x-auto -mx-4 sm:mx-0 my-6">
+    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Laenuliigid kõrvuti</h2>
+    <div class="overflow-x-auto -mx-4 sm:mx-0 my-4">
       <table class="w-full min-w-[620px] text-sm border-collapse">
-        <caption class="text-left text-xs text-slate-500 mb-2">Mobiilse laenu liigid — tüüpilised tingimused Eesti turul</caption>
+        <caption class="text-left text-xs text-slate-500 mb-2">Mobiilse laenu liigid — tavapärased tingimused Eesti turul</caption>
         <thead>
           <tr class="bg-slate-50 text-left">
             <th class="border border-slate-200 p-2 font-semibold">Laenuliik</th>
-            <th class="border border-slate-200 p-2 font-semibold">Tüüpiline summa</th>
+            <th class="border border-slate-200 p-2 font-semibold">Tavaline summa</th>
             <th class="border border-slate-200 p-2 font-semibold">Periood</th>
             <th class="border border-slate-200 p-2 font-semibold">Millal sobib</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td class="border border-slate-200 p-2 font-medium"><a href="/kiirlaen" class="text-cyan-700 underline">Kiirlaen</a></td>
-            <td class="border border-slate-200 p-2 text-slate-700">100–10 000 €</td>
-            <td class="border border-slate-200 p-2 text-slate-700">1–60 kuud</td>
-            <td class="border border-slate-200 p-2 text-slate-700">Ühekordne ootamatu kulu, mis ei oota palgapäeva</td>
-          </tr>
-          <tr>
-            <td class="border border-slate-200 p-2 font-medium"><a href="/sms-laen" class="text-cyan-700 underline">SMS-laen</a></td>
-            <td class="border border-slate-200 p-2 text-slate-700">alates ~50 €</td>
-            <td class="border border-slate-200 p-2 text-slate-700">nädalatest kuudeni</td>
-            <td class="border border-slate-200 p-2 text-slate-700">Väike summa lühikeseks ajaks, tagasimakse allikas teada</td>
-          </tr>
-          <tr>
-            <td class="border border-slate-200 p-2 font-medium"><a href="/vaikelaen" class="text-cyan-700 underline">Väikelaen</a></td>
-            <td class="border border-slate-200 p-2 text-slate-700">500–20 000 €</td>
-            <td class="border border-slate-200 p-2 text-slate-700">6–84 kuud</td>
-            <td class="border border-slate-200 p-2 text-slate-700">Suurem plaan või mitme kohustuse koondamine</td>
-          </tr>
-          <tr>
-            <td class="border border-slate-200 p-2 font-medium"><a href="/krediidikonto" class="text-cyan-700 underline">Krediidikonto</a></td>
-            <td class="border border-slate-200 p-2 text-slate-700">500–10 000 € limiit</td>
-            <td class="border border-slate-200 p-2 text-slate-700">uuenev</td>
-            <td class="border border-slate-200 p-2 text-slate-700">Korduv vajadus, intress ainult kasutatud osalt</td>
-          </tr>
-          <tr>
-            <td class="border border-slate-200 p-2 font-medium"><a href="/krediidiliin" class="text-cyan-700 underline">Krediidiliin</a></td>
-            <td class="border border-slate-200 p-2 text-slate-700">alates ~500 € limiit</td>
-            <td class="border border-slate-200 p-2 text-slate-700">tähtajatu</td>
-            <td class="border border-slate-200 p-2 text-slate-700">Püsiv puhver ebaühtlase sissetuleku korral</td>
-          </tr>
-          <tr>
-            <td class="border border-slate-200 p-2 font-medium"><a href="/krediitkaart" class="text-cyan-700 underline">Krediitkaart</a></td>
-            <td class="border border-slate-200 p-2 text-slate-700">individuaalne limiit</td>
-            <td class="border border-slate-200 p-2 text-slate-700">uuenev</td>
-            <td class="border border-slate-200 p-2 text-slate-700">Igapäevased ostud, reis ja e-pood; intressivaba periood</td>
-          </tr>
-          <tr>
-            <td class="border border-slate-200 p-2 font-medium"><a href="/autolaen" class="text-cyan-700 underline">Autolaen</a></td>
-            <td class="border border-slate-200 p-2 text-slate-700">kuni 20 000 €</td>
-            <td class="border border-slate-200 p-2 text-slate-700">12–84 kuud</td>
-            <td class="border border-slate-200 p-2 text-slate-700">Sõiduki ost tagatisega või ilma</td>
-          </tr>
+          <tr><td class="border border-slate-200 p-2 font-medium"><a href="/kiirlaen" class="text-cyan-700 underline">Kiirlaen</a></td><td class="border border-slate-200 p-2 text-slate-700">100–10 000 €</td><td class="border border-slate-200 p-2 text-slate-700">1–60 kuud</td><td class="border border-slate-200 p-2 text-slate-700">Ühekordne kulu enne palgapäeva</td></tr>
+          <tr><td class="border border-slate-200 p-2 font-medium"><a href="/sms-laen" class="text-cyan-700 underline">SMS-laen</a></td><td class="border border-slate-200 p-2 text-slate-700">alates ~50 €</td><td class="border border-slate-200 p-2 text-slate-700">nädalad kuni kuud</td><td class="border border-slate-200 p-2 text-slate-700">Väike summa lühikeseks ajaks</td></tr>
+          <tr><td class="border border-slate-200 p-2 font-medium"><a href="/vaikelaen" class="text-cyan-700 underline">Väikelaen</a></td><td class="border border-slate-200 p-2 text-slate-700">500–20 000 €</td><td class="border border-slate-200 p-2 text-slate-700">6–84 kuud</td><td class="border border-slate-200 p-2 text-slate-700">Suurem ost või mitme laenu koondamine</td></tr>
+          <tr><td class="border border-slate-200 p-2 font-medium"><a href="/krediidikonto" class="text-cyan-700 underline">Krediidikonto</a></td><td class="border border-slate-200 p-2 text-slate-700">500–10 000 € limiit</td><td class="border border-slate-200 p-2 text-slate-700">uuenev</td><td class="border border-slate-200 p-2 text-slate-700">Korduv vajadus, intress kasutatud osalt</td></tr>
+          <tr><td class="border border-slate-200 p-2 font-medium"><a href="/krediidiliin" class="text-cyan-700 underline">Krediidiliin</a></td><td class="border border-slate-200 p-2 text-slate-700">alates ~500 € limiit</td><td class="border border-slate-200 p-2 text-slate-700">tähtajatu</td><td class="border border-slate-200 p-2 text-slate-700">Puhver ebaühtlase sissetuleku korral</td></tr>
+          <tr><td class="border border-slate-200 p-2 font-medium"><a href="/krediitkaart" class="text-cyan-700 underline">Krediitkaart</a></td><td class="border border-slate-200 p-2 text-slate-700">individuaalne limiit</td><td class="border border-slate-200 p-2 text-slate-700">uuenev</td><td class="border border-slate-200 p-2 text-slate-700">Igapäevased ostud, reis, e-pood</td></tr>
+          <tr><td class="border border-slate-200 p-2 font-medium"><a href="/autolaen" class="text-cyan-700 underline">Autolaen</a></td><td class="border border-slate-200 p-2 text-slate-700">kuni 20 000 €</td><td class="border border-slate-200 p-2 text-slate-700">12–84 kuud</td><td class="border border-slate-200 p-2 text-slate-700">Sõiduki ost tagatisega või ilma</td></tr>
         </tbody>
       </table>
     </div>
     <div class="prose prose-slate max-w-none">
-      <p>Reegel, mis lihtsustab valikut: <strong>ühekordse kindla summa</strong> puhul on kindla graafikuga laen odavam, <strong>korduva ja ettearvamatu vajaduse</strong> puhul uuenev limiit. Kui vajadus on suur ja pikk, on <a href="/vaikelaen">väikelaen</a> peaaegu alati soodsam kui <a href="/kiirlaen">kiirlaen</a>; kui vajadus on väike ja lühike, on vahe eurodes marginaalne ja loeb pigem kiirus.</p>
-    </div>
-  </section>
-
-  <section id="turg-numbrites" class="scroll-mt-24">
-    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Eesti laenuturg numbrites</h2>
-    <div class="prose prose-slate max-w-none">
-      <p>Eesti Panga finantssektori statistika järgi ületab majapidamiste tarbimislaenude jääk <strong>1,1 miljardit eurot</strong> (allikas: Eesti Pank, finantssektori statistika, 2026. aasta I kvartal). Finantsinspektsiooni krediidiandjate ja -vahendajate registris on 2026. aasta alguse seisuga ligikaudu <strong>50 tegevusloaga krediidiandjat</strong> (allikas: fi.ee register, jaanuar 2026), lisaks tegutsevad turul pangad krediidiasutuse loa alusel. Maksekaarte on Eestis kasutuses üle kahe miljoni (allikas: Eesti Pank, maksestatistika, 2026).</p>
-      <p>Tarbija jaoks on kõige olulisem number see, mida statistika otse ei näita: <strong>sama profiiliga taotleja saab eri pakkujatelt KKM-i, mis erineb sageli mitu protsendipunkti</strong>. Kaheksa tuhande euro ja viie aasta juures tähendab viie protsendipunkti vahe üle tuhande euro. Just seetõttu on võrdlemine suuremate summade puhul tulusam kui väikeste laenude korral, kus vahe jääb kümnetesse eurodesse — vaata näiteks <a href="/vaikelaen">väikelaenu</a> ja <a href="/sms-laen">SMS-laenu</a> kõrvutust.</p>
-      <p>Teine selge muster on protsessi täielik kolimine nutiseadmesse. Taotluse esitamine, tuvastamine Smart-ID või Mobiil-ID abil, lepingu allkirjastamine ja jäägi jälgimine käivad tänapäeval telefonist. See on mugav, kuid tähendab ka, et otsuse tegemiseks kulub minuteid — ja just seepärast tasub arvutused teha enne, mitte pärast.</p>
+      <p>Ühekordse kindla summa jaoks on odavam kindla graafikuga laen, korduva vajaduse jaoks uuenev limiit. Mida suurem summa ja pikem periood, seda rohkem tasub võrrelda <a href="/vaikelaen">väikelaenu</a> pakkumisi, sest KKM-i vahe muutub seal sadadeks eurodeks.</p>
     </div>
   </section>
 
   <section id="hinna-naide" class="scroll-mt-24">
-    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Mida laen tegelikult maksab</h2>
+    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Kui palju laen maksab</h2>
     <div class="prose prose-slate max-w-none">
-      <p>Kuumakse on number, mida reklaamitakse, ja kogukulu on number, mida maksad. Need liiguvad vastassuundades: perioodi pikendamine teeb makse mugavamaks ja laenu kallimaks. Allolev näide kasutab sama 5000-eurost summat ja muudab ainult perioodi.</p>
+      <p>Sama 5000 eurot, KKM umbes 15%, erinev periood. Pikem periood teeb kuumakse väiksemaks ja laenu kokku kallimaks:</p>
     </div>
-    <div class="overflow-x-auto -mx-4 sm:mx-0 my-6">
+    <div class="overflow-x-auto -mx-4 sm:mx-0 my-4">
       <table class="w-full min-w-[540px] text-sm border-collapse">
-        <caption class="text-left text-xs text-slate-500 mb-2">Kulude näide: 5000 € laen, KKM ~15%</caption>
+        <caption class="text-left text-xs text-slate-500 mb-2">Arvutuse näide (annuiteetgraafik), mitte pakkumine</caption>
         <thead>
           <tr class="bg-slate-50 text-left">
             <th class="border border-slate-200 p-2 font-semibold">Periood</th>
-            <th class="border border-slate-200 p-2 font-semibold">Ligikaudne kuumakse</th>
+            <th class="border border-slate-200 p-2 font-semibold">Kuumakse</th>
             <th class="border border-slate-200 p-2 font-semibold">Tagasi kokku</th>
             <th class="border border-slate-200 p-2 font-semibold">Ülekulu</th>
           </tr>
@@ -156,141 +124,15 @@ const cons = [
       </table>
     </div>
     <div class="prose prose-slate max-w-none">
-      <p>Tabel on illustratiivne ja arvutatud annuiteetgraafiku alusel; täpsed summad sõltuvad pakkuja intressist ja tasudest. Muster on siiski üldkehtiv: perioodi viiekordistamine vähendab kuumakset ligi neli korda ja kasvatab ülekulu üle viie korra.</p>
-      <p>Kaks võtet, mis kulu päriselt vähendavad, on <strong>lühem periood</strong> ja <strong>osaline ennetähtaegne tagasimakse</strong> — tarbijakrediidi puhul on viimane Eestis reeglina tasuta. Kui kuumakse tundub liiga suur, on õigem vähendada laenusummat kui venitada tähtaega. Kuidas me pakkumisi kõrvutame, on kirjas <a href="/metoodika">metoodika lehel</a>.</p>
-    </div>
-  </section>
-
-  <section id="kuidas-vorrelda" class="scroll-mt-24">
-    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Kuidas mobiilset laenu võrrelda?</h2>
-    <div class="prose prose-slate max-w-none">
-      <p>Kõige olulisem näitaja mobiilse laenu võrdlemisel on <strong>krediidi kulukuse määr (KKM)</strong> — see sisaldab nii intressi kui ka kõiki tasusid ja näitab laenu tegelikku aastast hinda. Madalaim kuumakse ei tähenda alati soodsaimat laenu: pikema perioodi korral maksad intressi kokku rohkem, kuigi kuumakse tundub väiksem.</p>
-      <p>Enne otsust võrdle kindlasti järgmist:</p>
-      <ul>
-        <li><strong>KKM</strong> — laenu tegelik aastane hind protsendina;</li>
-        <li><strong>Intressimäär</strong> ja selle fikseeritus kogu perioodiks;</li>
-        <li><strong>Lepingu- ja haldustasud</strong> ning tasuta ennetähtaegse tagastamise võimalus;</li>
-        <li><strong>Laenusumma ja tähtaeg</strong> — kas need vastavad sinu vajadusele;</li>
-        <li><strong>Väljamakse kiirus</strong> — kui ruttu raha kontole jõuab.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="plussid-miinused" class="scroll-mt-24">
-    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-6">Mobiilse laenu plussid ja miinused</h2>
-    <ProsCons pros={pros} cons={cons} />
-  </section>
-
-  <section id="nouded" class="scroll-mt-24">
-    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Nõuded mobiilse laenu saamiseks</h2>
-    <div class="prose prose-slate max-w-none">
-      <p>Mobiilse laenu tingimused on pakkujati sarnased. Üldjuhul pead vastama järgmistele nõuetele:</p>
-      <ul>
-        <li>vähemalt 18-aastane (mõnel pakkujal 21) Eesti kodanik või kehtiva elamisloaga isik;</li>
-        <li>regulaarne ja tõendatav sissetulek;</li>
-        <li>kehtivate maksehäirete puudumine;</li>
-        <li>Eesti pangakonto ning Smart-ID, Mobiil-ID või ID-kaart tuvastamiseks.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="krediidiskoor" class="scroll-mt-24">
-    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Krediidiskoor ja mobiilne laen</h2>
-    <div class="prose prose-slate max-w-none">
-      <p>Krediidiskoori mõjutavad kolm asja, mida saad ise juhtida. Esiteks <strong>maksekäitumine</strong>: iga õigeaegselt tasutud arve ja laenumakse kinnitab usaldusväärsust, iga hilinemine vähendab seda. Teiseks <strong>laenukoormus</strong> — kokku liidetakse kõik kohustused, sealhulgas kasutamata <a href="/krediitkaart">krediitkaardi</a> ja <a href="/krediidikonto">krediidikonto</a> limiidid, sest need on igal hetkel kasutatavad. Kolmandaks <strong>taotluste sagedus</strong>: mitu päringut lühikese aja jooksul tõlgendatakse rahalise surve märgina.</p>
-      <p>Kehtiv maksehäire Creditinfo registris jääb nähtavaks <strong>kolm aastat pärast võla tasumist</strong> ja mõjutab kogu selle aja jooksul kõiki taotlusi — ka <a href="/vaikelaen">väikelaenu</a>, <a href="/autolaen">autolaenu</a> ja kodulaenu omi. Seepärast on hilinemise vältimine tunduvalt odavam kui selle hilisem parandamine: kui makse jääb tasumata, tasub krediidiandjaga ühendust võtta enne tähtaega, sest graafiku muutmine on tavaliselt tasuta ja maksehäiret ei teki.</p>
-      <p>Enne laenu andmist hindab pakkuja sinu maksevõimet ja krediidiskoori — numbrilist hinnangut varasema laenu- ja maksekäitumise põhjal. Positiivne maksekäitumine, olemasolevate kohustuste õigeaegne tasumine ja püsiv sissetulek suurendavad heakskiidu tõenäosust ja aitavad saada soodsama intressi. Kehtiv maksehäire teeb mobiilse laenu saamise üldjuhul võimatuks — sel juhul tasub esmalt häire lahendada.</p>
-    </div>
-  </section>
-
-  <section id="turu-ulevaade" class="scroll-mt-24">
-    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Laenuturu ülevaade Eestis</h2>
-    <div class="prose prose-slate max-w-none">
-      <p>Eesti laenuturul tegutseb kümneid litsentseeritud krediidiandjaid — pankadest (Coop Pank, TF Bank) kuni spetsialiseerunud pakkujateni (Bondora, Credit24, Creditstar, Monefit, SmsRaha). Tihe konkurents tähendab tarbijale paremaid tingimusi: intressid ja tasud erinevad pakkujati märkimisväärselt, mistõttu võib hoolikas võrdlemine säästa sadu eurosid aastas.</p>
-      <p>Selge turutrend on <strong>mobiilne laen</strong> — kogu protsess taotlemisest väljamakseni käib nutiseadmes. Pakkujad võistlevad selle nimel, kelle mobiilne teekond on kiireim ja mugavaim: otsus minutitega, tuvastamine Smart-ID-ga, leping digiallkirjaga. MobiilneLaen.ee jälgib turgu ja hoiab pakkumiste võrdluse ajakohasena.</p>
-    </div>
-  </section>
-
-  <section id="keeldumine" class="scroll-mt-24">
-    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Miks laenutaotlus lükatakse tagasi?</h2>
-    <div class="prose prose-slate max-w-none">
-      <p>Levinumad põhjused on <strong>kehtiv maksehäire</strong>, ebapiisav või tõendamata sissetulek, liiga suur olemasolev laenukoormus ning vead taotluse andmetes. Laenuandja on kohustatud hindama sinu maksevõimet — kui kuumakse ei mahu eelarvesse, on eitav otsus tarbija enda kaitseks.</p>
-      <p>Mida teha? Kontrolli oma seisu maksehäireregistris ja lahenda võlgnevused, proovi väiksemat summat või pikemat perioodi, tasu enne osa olemasolevatest kohustustest. Ära esita korraga palju taotlusi eri pakkujatele — parem taotle uuesti mõne kuu pärast tugevama profiiliga.</p>
-    </div>
-  </section>
-
-  <section id="regulatsioon" class="scroll-mt-24">
-    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Regulatsioon ja tarbijakaitse</h2>
-    <div class="prose prose-slate max-w-none">
-      <p>Eestis tohib tarbijakrediiti väljastada ainult <strong>Finantsinspektsiooni tegevusloaga</strong> krediidiandja. Krediidi kulukuse määral (KKM) on seadusega kehtestatud ülempiir, mis kaitseb liigkasuvõtmise eest. Tarbijal on <strong>14-päevane taganemisõigus</strong> ja õigus laen igal ajal <strong>tasuta ennetähtaegselt tagastada</strong>.</p>
-      <p>Enne lepingu sõlmimist kontrolli, et pakkuja on kantud Finantsinspektsiooni registrisse (fi.ee). Kõik MobiilneLaen.ee võrdluses osalevad pakkujad on litsentseeritud krediidiandjad.</p>
-    </div>
-  </section>
-
-  <section id="taotlemine" class="scroll-mt-24">
-    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Taotlemine telefonist: mis tegelikult toimub</h2>
-    <div class="prose prose-slate max-w-none">
-      <h3>Enne vormi avamist</h3>
-      <p>Pane kirja täpne summa ja põhjus. Ligikaudne „umbes kolm tuhat“ viib peaaegu alati liiga suure laenuni. Vaata üle viimase kolme kuu kontoväljavõte — krediidiandja teeb sedasama ja hindab, kui palju vaba raha pärast püsikulusid alles jääb. Kontrolli ka oma seisu Creditinfo maksehäireregistris.</p>
-      <h3>Taotluse esitamine</h3>
-      <p>Vorm küsib isikukoodi, sissetuleku suurust ja allikat, olemasolevaid kohustusi ning leibkonna suurust. Andmed peavad ühtima sellega, mida pank näeb — vastuolu on üks sagedasemaid keeldumise põhjuseid. Isik tuvastatakse Smart-ID või Mobiil-ID-ga. Ükski litsentseeritud krediidiandja ei küsi PIN-koode telefoni teel ega e-kirjas.</p>
-      <h3>Otsus ja leping</h3>
-      <p>Automaatne eelotsus tuleb tavaliselt minutitega. Enne allkirjastamist saad <strong>Euroopa tarbijakrediidi standardinfo teabelehe</strong>, kus on KKM, tagasimakstav kogusumma ja graafik ühel lehel. Just seda dokumenti tasub lugeda, mitte reklaami. Raha jõuab kontole sageli sama tööpäeva jooksul; nädalavahetusel esitatud taotlus makstakse välja esimesel pangapäeval.</p>
-      <p>Sama teekond kehtib nii <a href="/kiirlaen">kiirlaenu</a> kui ka <a href="/sms-laen">SMS-laenu</a> puhul. Suurema summa korral, näiteks <a href="/vaikelaen">väikelaenu</a> või <a href="/autolaen">autolaenu</a> juures, lisandub põhjalikum maksevõime kontroll ja otsus võib võtta kauem.</p>
-    </div>
-  </section>
-
-  <section id="levinud-vead" class="scroll-mt-24">
-    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Vead, mis teevad laenu kallimaks kui vaja</h2>
-    <div class="prose prose-slate max-w-none">
-      <p>Enamik kalleid laene ei ole kallid halva pakkuja, vaid halva otsuse tõttu. Need vead korduvad kõige sagedamini:</p>
-      <ul>
-        <li><strong>Võrdlemine kuumakse järgi.</strong> Väikseim kuumakse tähendab tavaliselt pikimat perioodi ja suurimat ülekulu.</li>
-        <li><strong>Summa ümardamine ülespoole.</strong> Iga „igaks juhuks“ lisatud summa kannab intressi kogu perioodi vältel.</li>
-        <li><strong>Mitu taotlust korraga.</strong> Hulk päringuid lühikese aja jooksul tõstab riskihinnangut ja vähendab heakskiidu tõenäosust.</li>
-        <li><strong>Tasude eiramine.</strong> Lepingutasu ja kuutasu ei kajastu intressis, küll aga KKM-is.</li>
-        <li><strong>Vana laenu katmine uuega.</strong> Kui uue laenu KKM on kõrgem, kasvab võlg iga ringiga.</li>
-        <li><strong>Ainult miinimummakse tasumine.</strong> Uuenevate limiitide — <a href="/krediitkaart">krediitkaardi</a>, <a href="/krediidikonto">krediidikonto</a> ja <a href="/krediidiliin">krediidiliini</a> — puhul venitab see võla aastateks.</li>
-        <li><strong>Kasutamata limiitide avatuks jätmine.</strong> Neid arvestatakse kohustusena ka nullsaldo korral ja need vähendavad järgmise laenu heakskiidetavat summat.</li>
-      </ul>
-      <p>Kõige lihtsam kaitse on ajapikendus iseendale: kirjuta vajalik summa üles ja tee otsus järgmisel päeval. Kui vajadus on siis endiselt olemas, on see reaalne.</p>
-    </div>
-  </section>
-
-  <section id="millal-mitte" class="scroll-mt-24">
-    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Millal laen ei ole lahendus</h2>
-    <div class="prose prose-slate max-w-none">
-      <p>Laen lahendab ajastusprobleemi: raha on olemas, aga see saabub hiljem. Kolmes olukorras ei ole tegemist ajastusega ja laen teeb seisu halvemaks.</p>
-      <p><strong>Püsiv eelarvepuudujääk.</strong> Kui sissetulek ei kata igakuiseid kulusid, lisab laen järgmisele kuule sama puudujäägi ja veel tagasimakse. Siin aitab kulude ülevaatamine, sissetuleku suurendamine või võlanõustamine — see teenus on Eestis kättesaadav ka tasuta kohalike omavalitsuste kaudu.</p>
-      <p><strong>Teise laenu tasumine.</strong> Vana kohustuse katmine uue, kallima kohustusega on kõige levinum tee võlaspiraali. Kui kohustusi on mitu, on õige suund refinantseerimine ühe soodsama laenu alla, mitte uus <a href="/kiirlaen">kiirlaen</a>. Vestlus olemasoleva krediidiandjaga maksegraafiku muutmiseks on tasuta ja peaaegu alati odavam kui uus leping.</p>
-      <p><strong>Kulu, mida saab edasi lükata.</strong> Ostu nihutamine kuu võrra, müüjaga kokku lepitud maksetähtaeg või olemasoleva <a href="/krediitkaart">krediitkaardi</a> intressivaba periood lahendavad sama probleemi ilma KKM-ita.</p>
-      <p>Kui laen on siiski põhjendatud, tasub valida sobiv liik, mitte kiireim: <a href="/vaikelaen">väikelaen</a> suurema plaani jaoks, <a href="/autolaen">autolaen</a> sõiduki ostuks ja uuenev limiit korduva vajaduse korral. Ebatäpsusest meie võrdluses saab teada anda <a href="/kontakt">kontaktilehel</a>.</p>
-    </div>
-  </section>
-
-  <section id="sonastik" class="scroll-mt-24">
-    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Mõisted, mille taha otsus jääb</h2>
-    <div class="prose prose-slate max-w-none">
-      <p>Laenulepingu keel on täpne, mitte keeruline. Kui need mõisted on selged, saab pakkumisi võrrelda ilma müügijututa.</p>
-      <ul>
-        <li><strong>Intressimäär</strong> — aastane protsent laenujäägilt. Ei sisalda tasusid, seega üksinda ei kõlba võrdlemiseks.</li>
-        <li><strong>KKM ehk krediidi kulukuse määr</strong> — aastane protsent, mis sisaldab intressi ja kõiki kohustuslikke tasusid. Ainus aus võrdlusalus.</li>
-        <li><strong>Tagasimakstav kogusumma</strong> — põhiosa pluss kogu intress ja tasud. Kõige olulisem number lepingus.</li>
-        <li><strong>Annuiteetgraafik</strong> — makse on iga kuu ühesuurune; alguses on selles rohkem intressi, lõpus rohkem põhiosa.</li>
-        <li><strong>Miinimummakse</strong> — uuenevate limiitide väikseim lubatud kuumakse. See ei ole soovitatav tagasimaksetempo.</li>
-        <li><strong>Maksepuhkus</strong> — kokkulepitud paus põhiosa tasumises; intress jookseb edasi ja teenus on sageli tasuline.</li>
-        <li><strong>Taganemisõigus</strong> — 14 päeva lepingu sõlmimisest, põhjust nimetamata.</li>
-        <li><strong>Ennetähtaegne tagastamine</strong> — õigus maksta laen igal ajal osaliselt või täielikult tagasi; tarbijakrediidil reeglina tasuta.</li>
-        <li><strong>Vastutustundliku laenamise põhimõte</strong> — krediidiandja kohustus veenduda enne lepingut, et laen on sulle jõukohane.</li>
-      </ul>
-      <p>Need mõisted kehtivad ühtmoodi <a href="/kiirlaen">kiirlaenu</a>, <a href="/vaikelaen">väikelaenu</a> ja <a href="/autolaen">autolaenu</a> puhul. Uuenevatel toodetel — <a href="/krediidikonto">krediidikontol</a>, <a href="/krediidiliin">krediidiliinil</a> ja <a href="/krediitkaart">krediitkaardil</a> — on lisaks oluline limiidi ja miinimummakse loogika, sest neil lepingutel ei ole graafikut, mis viiks jäägi ise nulli.</p>
+      <p>Täpsed summad sõltuvad krediidiandja intressist ja tasudest. Võrdle pakkumisi KKM-i ja tagasimakstava kogusumma järgi; kuumakse üksi seda ei näita. Kuidas me pakkumisi kõrvutame, on kirjas <a href="/metoodika">metoodika lehel</a>.</p>
     </div>
   </section>
 
   <section id="vastutustundlik" class="scroll-mt-24">
-    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Vastutustundlik laenamine</h2>
+    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">Enne kui allkirjastad</h2>
     <div class="prose prose-slate max-w-none">
-      <p>Iga laen on finantskohustus. Võta mobiilset laenu ainult siis, kui oled veendunud oma tagasimaksevõimes, ja laena täpselt nii palju, kui tegelikult vajad. Võrdle pakkumisi KKM-i alusel, loe lepingutingimused hoolikalt läbi ja vajadusel pea nõu asjatundjaga. MobiilneLaen.ee pakub informatiivset võrdlust ega ole finantsnõustaja — lõpliku laenuotsuse teed sina koos valitud krediidiandjaga.</p>
+      <p>Laen sobib olukorda, kus raha on tulemas, aga kulu tuleb teha varem. Kui sissetulek ei kata igakuiseid kulusid või oled võtmas laenu teise laenu tasumiseks, lisab uus laen probleemi juurde. Siis tasub rääkida olemasoleva krediidiandjaga maksegraafikust või pöörduda tasuta võlanõustamisse oma kohaliku omavalitsuse kaudu.</p>
+      <p>Laen on finantskohustus. Tutvu tingimustega ja vajaduse korral konsulteeri asjatundjaga. Ebatäpsusest meie lehel saab teada anda <a href="/kontakt">kontaktilehel</a>.</p>
     </div>
   </section>
 
