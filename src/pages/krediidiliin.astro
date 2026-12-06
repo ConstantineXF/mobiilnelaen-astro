@@ -4,7 +4,7 @@ import LoanLanding from '../components/LoanLanding.astro';
 import content from '../data/loanTypes/krediidiliin';
 
 const allOffers = await sanityClient.fetch(
-  `*[_type == "loanOffer"]{_id, providerName, loanType, maxAmount, maxTerm, interestRate, "slug": slug.current, offerUrl} | order(providerName asc)`
+  `*[_type == "loanOffer" && !(slug.current in ["bondora"])]{_id, providerName, loanType, maxAmount, maxTerm, interestRate, "slug": slug.current, offerUrl} | order(providerName asc)`
 );
 const offers = allOffers.filter((o: any) => o.loanType === content.loanType);
 ---
