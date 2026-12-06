@@ -19,7 +19,7 @@ import RepresentativeExample from '../components/RepresentativeExample.astro';
 
 // Monefit — в конец (владелец 14.11.2026: уменьшить его видимость в сети); остальной порядок прежний
 const monefitLast = (xs: any[]) => [...xs].sort((a, b) => Number(/monefit/i.test(a?.providerName || '')) - Number(/monefit/i.test(b?.providerName || '')));
-const allOffersRaw = await sanityClient.fetch(`*[_type == "loanOffer" && !(slug.current in ["bondora"])]{_id, providerName, loanType, maxAmount, maxTerm, interestRate, "slug": slug.current, offerUrl} | order(providerName asc)`);
+const allOffersRaw = await sanityClient.fetch(`*[_type == "loanOffer" && !(slug.current in ["bondora", "primero"])]{_id, providerName, loanType, maxAmount, maxTerm, interestRate, "slug": slug.current, offerUrl} | order(providerName asc)`);
 const allOffers = monefitLast(allOffersRaw);
 
 const homeFaq = [
